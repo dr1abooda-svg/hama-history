@@ -32,12 +32,12 @@ const form=$('#draft'), f=form.elements, view=$('#preview');
 const studyId=params.get('from');
 const path=studyId+'.html#'+params.get('p');
 const requestedVersion=params.get('v');
-const legacyStudyLimits={'1.0.0':12,'1.1.0':14,'1.1.1':14,'1.2.0':16};
+const legacyStudyLimits={'1.0.0':12,'1.1.0':14,'1.1.1':14,'1.2.0':16,'1.3.0':30};
 const label=identify(path);
 const originalFamilyParagraphs=8;
 const paragraphNumber=Number(params.get('p')?.slice(1));
 const existedInPreviousVersion=label && catalog[studyId][2]<=legacyStudyLimits[requestedVersion]
- && (studyId!=='mukhallalati' || requestedVersion==='1.2.0' || paragraphNumber<=originalFamilyParagraphs);
+ && (studyId!=='mukhallalati' || ['1.2.0','1.3.0'].includes(requestedVersion) || paragraphNumber<=originalFamilyParagraphs);
 const hasVersion=requestedVersion===version || existedInPreviousVersion;
 const ref=label&&hasVersion?label+'\n'+base+path+'\nالإصدار '+requestedVersion:'';
 $('#context').textContent=ref|| (location.search?'تعذّر التحقّق من مرجع الفقرة أو إصدارها. المسوّدة عامّة.':'مسوّدة عامّة. للربط بفقرة اختر «استدرك» من دراستها.');

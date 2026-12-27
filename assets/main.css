@@ -2,3 +2,7 @@
 @media(max-width:1000px){header .wrap{padding:12px 0;gap:10px}header nav{order:3;width:100%;gap:6px 16px}.hero{grid-template-columns:1fr 1fr;gap:3%}.hero img{aspect-ratio:1/1}}
 @media(max-width:760px){.hero{display:block}.hero img{aspect-ratio:1.55}main{padding-top:25px}header nav{line-height:1.7}nav,summary{font-size:15px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px}.stats b{font-size:26px}.stats a{font-size:16px}.box,fieldset,.card{padding:16px}.hero p,.intro p{font-size:18px}h2{font-size:28px}.paragraph p{font-size:21px}.filters{gap:2px}.grid{gap:14px}}
 @media print{header,footer,button,.actions,.lookup,.chips,#notice,#draft,.leaflet-control-container{display:none!important}body,main{background:white;color:black;padding:0}.grid,.hero{display:block}.card,figure,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body[data-id=contribute] .intro{display:none}a{text-decoration:none;color:black}pre{font-size:13pt}}
+.stereo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px;direction:ltr}
+.stereo figcaption{direction:rtl;text-align:right}
+@media(max-width:560px){.stereo{grid-template-columns:1fr}}
+@media print{.stereo{display:block}}
