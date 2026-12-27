@@ -28,7 +28,14 @@ const out=$('#results');out.replaceChildren();
 for(const r of matches){const c=node('section',''),l=node('a',r.t),h=node('h3','');c.className='card';l.href=r.url;h.append(l);c.append(node('small',r.kind),h,node('p',r.desc));out.append(c)}}
 form.oninput=render;form.onchange=render;form.onsubmit=e=>{e.preventDefault();render()};form.onreset=()=>{setTimeout(render);history.replaceState(null,'',location.pathname)};render()}
 if($('#draft')){
-const form=$('#draft'),f=form.elements,view=$('#preview'),path=(params.get('from')||'')+'.html#'+params.get('p'),requestedVersion=params.get('v'),linkedStudy=catalog[params.get('from')],valid=identify(path)&&(requestedVersion===version||(requestedVersion==='1.0.0'&&linkedStudy?.[2]===true)),ref=valid?identify(path)+'\n'+base+path+'\nالإصدار '+requestedVersion:'';
+const form=$('#draft'), f=form.elements, view=$('#preview');
+const studyId=params.get('from');
+const path=studyId+'.html#'+params.get('p');
+const requestedVersion=params.get('v');
+const legacyStudyLimits={'1.0.0':12,'1.1.0':14};
+const label=identify(path);
+const hasVersion=requestedVersion===version || (label && catalog[studyId][2]<=legacyStudyLimits[requestedVersion]);
+const ref=label&&hasVersion?label+'\n'+base+path+'\nالإصدار '+requestedVersion:'';
 $('#context').textContent=ref|| (location.search?'تعذّر التحقّق من مرجع الفقرة أو إصدارها. المسوّدة عامّة.':'مسوّدة عامّة. للربط بفقرة اختر «استدرك» من دراستها.');
 function getText(){
 for(const n of ['title','body'])f[n].setCustomValidity(!f[n].value.trim()?'اكتب نصًّا لهذا الحقل.':f[n].value.length>f[n].maxLength?'تجاوز النصّ الحدّ المسموح.':'');
