@@ -32,14 +32,15 @@ const form=$('#draft'), f=form.elements, view=$('#preview');
 const studyId=params.get('from');
 const path=studyId+'.html#'+params.get('p');
 const requestedVersion=params.get('v');
-const legacyStudyLimits={'1.0.0':12,'1.1.0':14,'1.1.1':14,'1.2.0':16,'1.3.0':30,'1.4.0':48,'1.4.1':48,'1.5.0':58,'1.6.0':80};
+const legacyStudyLimits={'1.0.0':12,'1.1.0':14,'1.1.1':14,'1.2.0':16,'1.3.0':30,'1.4.0':48,'1.4.1':48,'1.5.0':58,'1.6.0':80,'1.7.0':109};
 const label=identify(path);
-const extendedFamilyLimits={'1.5.0':16,'1.6.0':17};
+const extendedFamilyLimits={'1.5.0':16,'1.6.0':17,'1.7.0':18};
 const familyParagraphLimit=extendedFamilyLimits[requestedVersion]??(legacyStudyLimits[requestedVersion]>=16?12:8);
 const paragraphNumber=Number(params.get('p')?.slice(1));
 const existedInPreviousVersion=label && catalog[studyId][2]<=legacyStudyLimits[requestedVersion]
  && (studyId!=='mukhallalati' || paragraphNumber<=familyParagraphLimit)
- && (studyId!=='fouad' || paragraphNumber<=(legacyStudyLimits[requestedVersion]>=58?7:4));
+ && (studyId!=='fouad' || paragraphNumber<=(legacyStudyLimits[requestedVersion]>=58?7:4))
+ && (studyId!=='mukhallalatitrade' || paragraphNumber<=4);
 const hasVersion=requestedVersion===version || existedInPreviousVersion;
 const ref=label&&hasVersion?label+'\n'+base+path+'\nالإصدار '+requestedVersion:'';
 $('#context').textContent=ref|| (location.search?'تعذّر التحقّق من مرجع الفقرة أو إصدارها. المسوّدة عامّة.':'مسوّدة عامّة. للربط بفقرة اختر «استدرك» من دراستها.');
