@@ -1,5 +1,5 @@
 'use strict';
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],current=document.body.dataset.id,params=new URLSearchParams(location.search),version='1.0.0',base='https://dr1abooda-svg.github.io/hama-history/',key='hama.reading.v1';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],current=document.body.dataset.id,params=new URLSearchParams(location.search),version=document.body.dataset.version||'1.0.0',base='https://dr1abooda-svg.github.io/hama-history/',key='hama.reading.v1';
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
 function notice(msg){$('#notice').textContent=msg;clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('#notice').textContent='',4500)}
 async function copy(value){try{await navigator.clipboard.writeText(value);notice('نُسخ النصّ')}catch{prompt('حدّد النصّ وانسخه يدويًّا',value)}}
@@ -16,7 +16,7 @@ all('[data-save]').forEach(btn=>{const on=items.includes(btn.dataset.save);btn.t
 if($('#bookmarks')){const b=$('#bookmarks');b.replaceChildren();if(!items.length)b.textContent='لم تحفظ موضعًا بعد. اختر «احفظ الموضع» بعد أيّ فقرة من دراسة.';
 items.forEach(url=>{const row=node('p',''),link=node('a',identify(url)),btn=node('button','إزالة');link.href=url;btn.onclick=()=>toggle(url);row.append(link,' ',btn);b.append(row)})}}
 all('[data-save]').forEach(b=>b.onclick=()=>toggle(b.dataset.save));
-all('[data-cite]').forEach(b=>b.onclick=()=>{const url=current+'.html'+b.dataset.cite;copy('أرشيف حماة، '+identify(url)+'، الإصدار ١٫٠٫٠\n'+base+url)});
+all('[data-cite]').forEach(b=>b.onclick=()=>{const url=current+'.html'+b.dataset.cite;copy('أرشيف حماة، '+identify(url)+'، الإصدار '+version+'\n'+base+url)});
 refresh();window.addEventListener('storage',refresh);
 if($('#find')){
 const form=$('#find'),fields=all('#find select'),norm=x=>x.normalize('NFKD').toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[ة]/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[-،.,]/g,' ');
@@ -28,7 +28,7 @@ const out=$('#results');out.replaceChildren();
 for(const r of matches){const c=node('section',''),l=node('a',r.t),h=node('h3','');c.className='card';l.href=r.url;h.append(l);c.append(node('small',r.kind),h,node('p',r.desc));out.append(c)}}
 form.oninput=render;form.onchange=render;form.onsubmit=e=>{e.preventDefault();render()};form.onreset=()=>{setTimeout(render);history.replaceState(null,'',location.pathname)};render()}
 if($('#draft')){
-const form=$('#draft'),f=form.elements,view=$('#preview'),path=(params.get('from')||'')+'.html#'+params.get('p'),valid=params.get('v')===version&&identify(path),ref=valid?identify(path)+'\n'+base+path+'\nالإصدار '+version:'';
+const form=$('#draft'),f=form.elements,view=$('#preview'),path=(params.get('from')||'')+'.html#'+params.get('p'),requestedVersion=params.get('v'),linkedStudy=catalog[params.get('from')],valid=identify(path)&&(requestedVersion===version||(requestedVersion==='1.0.0'&&linkedStudy?.[2]===true)),ref=valid?identify(path)+'\n'+base+path+'\nالإصدار '+requestedVersion:'';
 $('#context').textContent=ref|| (location.search?'تعذّر التحقّق من مرجع الفقرة أو إصدارها. المسوّدة عامّة.':'مسوّدة عامّة. للربط بفقرة اختر «استدرك» من دراستها.');
 function getText(){
 for(const n of ['title','body'])f[n].setCustomValidity(!f[n].value.trim()?'اكتب نصًّا لهذا الحقل.':f[n].value.length>f[n].maxLength?'تجاوز النصّ الحدّ المسموح.':'');
